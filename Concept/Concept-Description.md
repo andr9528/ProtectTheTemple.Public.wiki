@@ -45,3 +45,14 @@ If that new tile would result in a tile with not available new tiles after it, t
 Flying Monsters will not enter the *Underworld Passage*, and instead just fly strait over all other terrain from the entrance *Underworld Passage* to the exit *Underworld Passage*, and therefore also not gain any benefits from exiting the *Underworld Passage*.
 
 During **Defence** phase, you are able to construct towers by the path and upgrade them. *Monsters* will spawn at the end of the paths, and attempt to reach the town, wherein a Temple to the Gods stands tall, and must be protected at all costs.
+
+## Implementation
+
+Many parts of the game should be implemented using a Data Driven Approach, which should enable easy modding.
+
+Things that should be implemented as a data driven element include the following.
+
+- [Monsters](Concept-Monsters)
+- [Blessings](Concept-Blessings)
+- [Towers](Concept-Buildings-Towers)
+- [Perks](Concept-Progression)
