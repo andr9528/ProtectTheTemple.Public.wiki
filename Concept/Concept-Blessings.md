@@ -19,3 +19,19 @@ Not all blessings are available from the get-go, some requires to be unlocked th
 ***Developer Note:***
 Could be implemented as a one wheeled 'Slot Machine', with the sizes of each slot corresponding to how many tokens the god in that slot has. While spinning, it could show the god of the slot currently being pointed at to the side.
 The player should at all times be able to bring up a view showing how many "Tokens" each god has at the current moment.
+
+## Temple Condition
+
+The condition of the Temple can affect the gods' willingness to provide
+Blessings.
+
+Allowing the Temple to take significant damage may reduce the weighting of
+some gods in the token pool. Individual Blessings may also have a minimum
+Temple Health requirement and therefore be unavailable while the Temple is
+too damaged.
+
+Gods do not necessarily react equally to Temple damage. Their reactions can
+depend on the individual god and their theme.
+
+Repairing the Temple can therefore be useful not only for preventing defeat,
+but also for restoring access to gods and Blessings.

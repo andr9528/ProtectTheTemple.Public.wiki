@@ -45,5 +45,61 @@ Say you then choose to unlock all five rarities of this perk, you would then get
 To unlock a perk node of a particular rarity, a previous node of the desired rarity has to be unlocked.
 Lines between nodes will indicate the highest unlocked rarity via their colour.
 
-Unique perk node, are unique in that they can ask for any specific rarity connection, as a requirement for unlocking.
-This means a Unique node asking for a Legendary node, will be miles harder to unlock, than e.g. one requiring a Rare connected node.
+### Unique Nodes
+
+Unique nodes provide effects that cannot normally be obtained elsewhere, or
+effects that are otherwise exceptionally rare.
+
+Unlike ordinary Skill Tree nodes, their primary purpose is not to provide
+larger numerical bonuses. Instead, they unlock content, introduce new
+mechanics, or fundamentally alter existing mechanics.
+
+Unique nodes can, for example, unlock additional Towers for use during runs.
+Their placement within the Skill Tree allows these Towers and other unique
+mechanics to be gated behind different amounts and types of progression.
+
+Unlike other nodes, a Unique node can require a connected node of any specific
+rarity to be unlocked before it becomes available. This allows the required
+rarity to determine how deeply into progression a Unique effect is gated.
+
+For example, a Unique node requiring a connected Legendary node will be
+significantly harder to reach than one requiring only a connected Rare node.
+
+Some Unique nodes may significantly change how a mechanic works rather than
+being strictly beneficial, allowing them to enable different strategies and
+play styles.
+
+### Path Generation
+
+General progression can unlock additional ways of influencing Path Growth and
+the selection of Path Tiles.
+
+These perks should primarily provide additional information, choices or ways
+of manipulating Path Tile offers rather than directly determining the generated
+path.
+
+## Skill Points
+
+Skill Points are divided by Damage Type:
+
+- Piercing
+- Hack
+- Blunt
+- Fire
+- Nature
+- Cold
+- Lightning
+
+Experience towards a Damage Type's Skill Points is earned by dealing Base
+Damage of that Damage Type to Monsters.
+
+Base Damage is used rather than modified damage so that bonuses obtained
+through the Skill Tree do not themselves increase the rate at which further
+Skill Points are earned.
+
+Higher difficulties provide Monsters with more Health, creating more
+opportunities to deal Base Damage and therefore potentially earn more Skill
+experience during a run.
+
+Skill Tree nodes can require one or more types of Skill Points. Their costs
+should reflect the mechanics or Damage Types associated with the node.

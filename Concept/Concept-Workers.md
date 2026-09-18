@@ -30,7 +30,12 @@ Collects [Food](Concept-Resources). Has lower **Food** upkeep cost.
 
 Travels the **Defence** roads to Collect [Tribute](Concept-Resources). Will only move towards **Tribute** dropped by monsters during **Defence** phase.
 
-Any **Tribute** not collected, is fully collected every few waves.
+Any Tribute not collected is partially collected every few waves. The remaining
+Tribute is lost.
+
+The exact percentage automatically collected is subject to balancing. This
+ensures that missed Tribute is not completely lost, while still making
+Worshippers and successful collection valuable.
 
 **Monsters** nearby will slow down **Worshippers**, based on a number of Monsters, and any effects they might have.
 

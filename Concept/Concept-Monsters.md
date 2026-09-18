@@ -9,6 +9,23 @@ See [Damage Types](Concept-Damage-Types) for details about Resistances.
 - **Stunner**: Completely halts movement of nearby *Worshippers* instead of only slowing. Effect lasts for a few seconds, and is constantly re-applied while close by.
 - **Jumper** Jumps into the air, counting as a **Flying** monsters for a short while.
 
+## Wave Generation
+
+Each wave has a total Base Monster HP budget. Monsters are randomly selected
+to fill this budget, with monsters having higher Base HP being more likely to
+be selected.
+
+Difficulty modifiers affect the monsters' actual Health rather than their
+Base HP. This prevents increased monster Health from also changing the Base
+Monster HP budget used to generate the wave.
+
+The player can see the total Base Monster HP being spawned for each wave.
+Monster information, including Base HP, can be viewed through the Codex.
+
+The exact monster composition of an upcoming wave is not revealed.
+
+See [Run Structure](Concept-Run-Structure) for the overall wave structure.
+
 ## Greek
 
 ### Nemean Lion
