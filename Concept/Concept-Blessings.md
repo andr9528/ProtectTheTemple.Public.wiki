@@ -16,10 +16,6 @@ With this setup, the odds that you get blessing for a god relevant to the towers
 
 Not all blessings are available from the get-go, some requires to be unlocked through the Skill tree or through Archivements.
 
-***Developer Note:***
-Could be implemented as a one wheeled 'Slot Machine', with the sizes of each slot corresponding to how many tokens the god in that slot has. While spinning, it could show the god of the slot currently being pointed at to the side.
-The player should at all times be able to bring up a view showing how many "Tokens" each god has at the current moment.
-
 ## Temple Condition
 
 The condition of the Temple can affect the gods' willingness to provide
