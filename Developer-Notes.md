@@ -283,6 +283,144 @@ The Content Creation Tool should prevent invalid relationships such as circular 
 
 All Parent Node references must resolve according to the normal Content Pack entity ID and dependency rules.
 
+## Difficulty System
+
+The game has five named difficulties, repeated across an unlimited number of difficulty loops. Each loop increases monster HP scaling while retaining the same five difficulty names.
+
+### Difficulty Names and Loops
+
+The five difficulties, in ascending order, are:
+
+1. Normal
+2. Hard
+3. Expert
+4. Master
+5. Divine
+
+Difficulty loops start at `0`. A difficulty is displayed using its name and loop number, for example `Normal^0`, `Divine^0`, or `Normal^1`. The number indicates the loop, not an exponent applied to monster stats.
+
+Each loop contains all five difficulties in the same order. The difficulty order continues from `Divine^0` to `Normal^1`, then from `Divine^1` to `Normal^2`, and so on.
+
+### Unlocking Difficulty Loops
+
+- All five difficulties in loop `0` are unlocked by default.
+- Completing wave 30 on the `Divine` difficulty of a loop unlocks **all five difficulties** in the next loop.
+- Completing wave 30 on another difficulty does not unlock a new loop.
+- Players may select any unlocked difficulty, including difficulties from previously unlocked loops.
+- A difficulty is considered defeated when the player successfully completes wave 30 on that difficulty. Continuing into Endless mode is not required.
+
+### Monster HP Scaling
+
+Monster HP scales additively as difficulty increases. Each step adds a percentage of the monster's **Base HP**, rather than multiplying the previous difficulty's adjusted HP.
+
+The increase per difficulty step depends on the loop of the **difficulty being entered**:
+
+```text
+HP increase per step = 10% + (5% × TargetLoop)
+```
+
+- `Normal^0` starts at `100%` of Base HP.
+- Each step within loop `0` adds `10` percentage points to the HP multiplier.
+- Each step entering or within loop `1` adds `15` percentage points.
+- Each step entering or within loop `2` adds `20` percentage points.
+- This pattern continues, increasing the step size by `5` percentage points per loop.
+- The transition from `Divine^0` to `Normal^1` therefore adds `15` percentage points, not `10`.
+
+Example multipliers:
+
+| Difficulty | Monster HP multiplier |
+| --- | ---: |
+| Normal^0 | 100% |
+| Hard^0 | 110% |
+| Expert^0 | 120% |
+| Master^0 | 130% |
+| Divine^0 | 140% |
+| Normal^1 | 155% |
+| Hard^1 | 170% |
+| Expert^1 | 185% |
+| Master^1 | 200% |
+| Divine^1 | 215% |
+| Normal^2 | 235% |
+| Hard^2 | 255% |
+| Expert^2 | 275% |
+| Master^2 | 295% |
+| Divine^2 | 315% |
+
+Difficulty-adjusted monster HP is calculated from Base HP. This preserves the distinction between the Base HP used by wave generation and the actual HP monsters have during a run.
+
+### Saved Difficulty Progression
+
+The game tracks two separate progression values:
+
+- **Highest Unlocked Difficulty:** The highest difficulty the player is allowed to select. Unlocking a new loop advances this to its `Divine` difficulty, because all five difficulties become available together.
+- **Highest Defeated Difficulty:** The highest difficulty on which the player has successfully completed wave 30.
+
+Both values persist between game sessions and must not decrease when the player completes a lower difficulty.
+
+### Open Design Questions
+
+- Whether difficulty also modifies monster damage, movement speed, or other attributes.
+- Whether higher difficulties provide additional rewards beyond the indirect Skill experience opportunities from increased monster HP.
+- Whether Endless mode introduces additional scaling beyond the selected difficulty.
+
+## Competitive Leaderboards
+
+### Overview
+
+- Players can compare their best performances against other players using the same combination of active Content Packs.
+- Each unique combination of Content Packs has its own leaderboard, allowing players using unbalanced or intentionally overpowered packs to compete primarily against others using that same set.
+- A player's best leaderboard performance is tracked separately for each Content Pack combination.
+
+### Leaderboard Identification
+
+- A leaderboard is identified by a unique hash of the active Content Pack identifiers.
+- Content Pack identifiers must be sorted before calculating the hash, so the hash remains identical regardless of load order.
+- Content Pack versions are **not** included in the hash. This intentionally allows players using different versions of the same packs to share a leaderboard, increasing the likelihood of finding other players to compete against.
+- As a trade-off, changes to a Content Pack's balance may affect the comparability of records made before and after an update.
+- All active Content Packs, including dependencies, should be represented in the set.
+
+### Leaderboard Records
+
+Each record contains:
+
+- **Steam ID:** Uniquely identifies the player.
+- **Content Pack Hash:** Identifies the leaderboard associated with the active Content Pack combination.
+- **Highest Defeated Difficulty:** The difficulty completed in the recorded run, including its loop.
+- **Highest Completed Wave:** The highest wave successfully completed in that same run, including Endless waves.
+- **Achievement Timestamp:** The date and time when the performance was achieved, stored in UTC.
+
+- The difficulty, wave, and timestamp must all refer to the **same run**. Achievements from separate runs must not be combined into a single record.
+- A player retains their best record for each Content Pack combination, based on the ranking rules below.
+
+### Ranking Rules
+
+Records are sorted in the following order:
+
+1. **Highest Defeated Difficulty**, descending. Higher difficulty tiers and loops rank above lower ones.
+2. **Highest Completed Wave**, descending. When the difficulty is equal, the player who completed more waves ranks higher.
+3. **Achievement Timestamp**, ascending. When both difficulty and wave are equal, the earlier achievement ranks higher.
+
+- Difficulty is compared using its progression order across loops, rather than by its display name.
+- Only **completed** waves count. Reaching a wave without completing it does not increase the record.
+- Achievement timestamps are displayed after the wave count on the leaderboard.
+
+#### Example Leaderboard
+
+| Rank | Player | Difficulty | Completed Wave | Achieved (UTC) |
+| --- | --- | --- | --- | --- |
+| 1 | Player A | Divine² | 42 | 07-10-2026 14:30 |
+| 2 | Player B | Master² | 67 | 05-10-2026 09:15 |
+| 3 | Player C | Divine¹ | 103 | 01-10-2026 18:45 |
+| 4 | Player D | Expert¹ | 35 | 28-09-2026 12:00 |
+
+*Illustrative records from players using the same Content Pack combination.*
+
+### Open Design Questions
+
+- How should manipulated or fabricated leaderboard submissions be detected or prevented?
+- Should the client submit records directly, or should the server verify some or all of a run's results?
+- Should the leaderboard distinguish between verified and unverified records?
+
 ## Content Creation Tool
 
 A public Content Creation Tool is planned to help users create Content Packs.
