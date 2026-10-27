@@ -6,6 +6,37 @@ These notes are expected to evolve as development progresses.
 
 The notes are written mostly by Ai, from extensibly described ideas and/or thoughts, to help give it some structure.
 
+## Save Modes
+
+Each save is permanently associated with either Online or Offline mode, selected during save creation.
+
+- Save modes are immutable after creation.
+- Online and Offline saves maintain separate progression.
+- Both save modes support the same Content Pack system.
+- Online saves use server-authoritative services for features requiring verification, including the Monthly Activity Bonus and Leaderboards.
+- Offline saves do not submit progression or competitive results to online services.
+- Offline saves cannot be converted into Online saves.
+
+### Online Run Connectivity
+
+Online saves require an active connection to the server when starting a run, but do not require a continuous connection throughout gameplay.
+
+- When starting a run, the server provides an authoritative UTC timestamp.
+- The timestamp determines eligibility for time-dependent features, including the Monthly Activity Bonus.
+- Once a run has started successfully, temporary or permanent connection loss does not interrupt gameplay.
+- Any Experience multiplier granted at the start of the run remains active for its entire duration, regardless of subsequent connection status.
+- When a run ends, its score is submitted to the Leaderboard if the player is connected to the server.
+- If the player is offline when the run ends, the score is not submitted to the Leaderboard.
+- Scores from runs completed while offline are not queued for later submission.
+
+Online saves retain their Online identity regardless of temporary connection loss.
+
+### Open Design Questions
+
+- Whether Online saves are stored entirely server-side or synchronized between local and remote storage.
+- How temporary connection losses are handled during Online runs.
+- Whether Online saves can be accessed from multiple devices.
+
 ## Content Packs
 
 Content Packs are the unit used to provide game content. Official content and third-party content should use the same underlying system where practical.
@@ -32,6 +63,16 @@ The pack ID must be unique.
 The game-side `ContentPack` can have an `Enabled` value. Because loaded entities know which Content Pack they originate from, this can be used to control whether the content belonging to a pack is available in the game.
 
 Dependency behaviour when enabling or disabling packs still needs to be defined.
+
+#### Skill Tree Points and Disabled Content Packs
+
+When disabling a Content Pack, any allocated Skill Nodes that become invalid because of the removed nodes are also automatically refunded.
+
+This validation continues recursively until all remaining allocated nodes satisfy their Parent Requirements.
+
+Nodes with multiple parents remain allocated if their requirements can still be satisfied through other enabled nodes.
+
+Re-enabling a Content Pack does not automatically restore previously refunded allocations.
 
 ### Declared Content
 
@@ -283,6 +324,12 @@ The Content Creation Tool should prevent invalid relationships such as circular 
 
 All Parent Node references must resolve according to the normal Content Pack entity ID and dependency rules.
 
+Runtime Skill Tree allocation validation must also ensure that every allocated node continues to satisfy its Parent Requirements.
+
+When a node is removed, whether through manual respeccing or disabling a Content Pack, dependent allocations must be revalidated recursively.
+
+Only allocations that no longer satisfy their requirements are refunded. Nodes that remain valid through alternative parent connections retain their allocations.
+
 ## Difficulty System
 
 The game has five named difficulties, repeated across an unlimited number of difficulty loops. Each loop increases monster HP scaling while retaining the same five difficulty names.
@@ -414,6 +461,84 @@ Records are sorted in the following order:
 | 4 | Player D | Expert¹ | 35 | 28-09-2026 12:00 |
 
 *Illustrative records from players using the same Content Pack combination.*
+
+### Leaderboard Integrity and Moderation
+
+The Leaderboard system should discourage cheating through reasonable validation and moderation rather than attempting to make cheating entirely impossible.
+
+The primary objective is to make cheating sufficiently difficult and unrewarding that most players have little incentive to attempt it.
+
+- Submitted Leaderboard scores may be automatically checked for suspicious results.
+- Suspicious scores are flagged for moderation rather than automatically deleted.
+- Moderators may review, verify, and remove scores determined to be illegitimate.
+- Exceptionally high waves completed in unrealistically short periods should be flagged.
+- Statistical comparisons should account for the active Content Pack combination.
+- Legitimate but unusually strong runs should not be penalized simply for outperforming other players.
+
+The exact validation thresholds and moderation procedures remain to be determined.
+
+#### Run Duration
+
+Run duration is measured exclusively during the Defence Phase.
+
+- Timing begins when a Defence Phase starts.
+- Timing stops when that Defence Phase ends.
+- Time spent in the Economy Phase does not contribute to run duration.
+- Total run duration is the sum of all Defence Phase durations during that run.
+- Individual Defence Phase durations may be collected as optional gameplay statistics.
+
+This ensures that players are compared based on active combat time rather than time spent making strategic decisions between waves.
+
+### Optional Gameplay Statistics
+
+Players using Online saves may optionally share anonymized gameplay statistics to help establish expected run performance and identify suspicious Leaderboard submissions.
+
+Participation is voluntary and can be disabled by the player.
+
+#### Statistical Baselines
+
+Expected wave completion times are calculated using a trimmed arithmetic mean.
+
+- Recorded completion times are sorted from fastest to slowest.
+- The fastest 5% and slowest 5% of observations are excluded.
+- The arithmetic mean is calculated from the remaining 90%.
+- Statistics are grouped by active Content Pack combination, Difficulty, and Wave.
+- Statistical baselines are used to identify potentially suspicious Leaderboard submissions, not to automatically determine cheating.
+
+The minimum sample size required for a reliable baseline and the threshold for flagging suspicious results remain to be determined.
+
+#### Statistics Sharing Configuration
+
+Statistics sharing is configured independently for each Online save.
+
+- The setting may only be changed when no run is active.
+- The setting remains unchanged throughout an active run.
+- When enabled, the player receives the Statistics Sharing Experience Bonus and contributes gameplay statistics.
+- When disabled, no optional gameplay statistics are collected or submitted.
+- The setting does not affect Leaderboard eligibility.
+- Offline saves do not support statistics sharing or its associated Experience bonus.
+
+### Collected Statistics
+
+For each completed wave, the system may collect:
+
+- The active Content Pack combination, identified by its existing Content Pack hash.
+- The wave number and difficulty.
+- The time required to complete the wave.
+
+These statistics can be aggregated to establish expected completion times for different wave and difficulty combinations.
+
+### Suspicious Score Detection
+
+When a player submits a Leaderboard score, the system may compare the run's total duration against expected completion times derived from previously collected statistics.
+
+- Expected completion times should be calculated using statistics from runs with the same active Content Pack combination.
+- Scores significantly faster than the expected completion time may be flagged for moderation.
+- Statistical outliers are not automatically considered illegitimate.
+- Insufficient statistical data should not be treated as evidence of cheating.
+- Players who decline statistics collection remain eligible for the Leaderboards.
+
+Statistical collection and Leaderboard participation are independent features. Players are not required to share optional gameplay statistics to submit competitive scores.
 
 ### Open Design Questions
 
