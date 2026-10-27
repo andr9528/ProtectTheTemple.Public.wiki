@@ -1,6 +1,5 @@
 # Save Modes
 
-
 Each save is permanently associated with either Online or Offline mode, selected during save creation.
 
 - Save modes are immutable after creation.
